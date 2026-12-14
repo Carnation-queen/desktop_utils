@@ -1,0 +1,33 @@
+[package]
+name = "desktop_utils"
+version = "1.0.5"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+calamine = { version = "0.40.0", features = ["dates"] }
+chardetng = "1.0.0"
+chrono = "0.4.46"
+dirs = "7.0.0"
+eframe = "0.38"
+egui = "0.38"
+encoding_rs = "0.8.44"
+rfd = "0.18.0"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tray-icon = "0.28.0"
+ureq = { version = "3.6.0", features = ["json"] }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.0", features = ["snapshot", "wgpu"] }
+image = { version = "0.25.10", features = ["png"] }
+tempfile = "3.27.0"
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
